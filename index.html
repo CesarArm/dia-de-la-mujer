@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Feliz Día de la Mujer</title>
+  <meta name="description" content="Dedicatoria especial por el Día de la Mujer." />
+  <style>
+    :root {
+      --bg1: #fff5f8;
+      --bg2: #ffeef5;
+      --pink: #e75480;
+      --pink-dark: #c43d67;
+      --text: #5a3142;
+      --muted: #8a6272;
+      --white: rgba(255,255,255,0.8);
+      --shadow: 0 14px 40px rgba(231, 84, 128, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #ffd4e3 0%, transparent 30%),
+        radial-gradient(circle at bottom right, #ffdbe8 0%, transparent 28%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow-x: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .hearts {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .heart {
+      position: absolute;
+      bottom: -40px;
+      color: rgba(231, 84, 128, 0.25);
+      animation: rise linear infinite;
+      font-size: 18px;
+      user-select: none;
+    }
+
+    .heart:nth-child(1) { left: 8%; animation-duration: 12s; }
+    .heart:nth-child(2) { left: 18%; animation-duration: 9s; animation-delay: 1s; }
+    .heart:nth-child(3) { left: 30%; animation-duration: 13s; animation-delay: 2s; }
+    .heart:nth-child(4) { left: 42%; animation-duration: 11s; animation-delay: 1.5s; }
+    .heart:nth-child(5) { left: 56%; animation-duration: 14s; animation-delay: 0.5s; }
+    .heart:nth-child(6) { left: 68%; animation-duration: 10s; animation-delay: 2.5s; }
+    .heart:nth-child(7) { left: 80%; animation-duration: 15s; animation-delay: 1s; }
+    .heart:nth-child(8) { left: 90%; animation-duration: 12s; animation-delay: 3s; }
+
+    @keyframes rise {
+      from {
+        transform: translateY(0) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-115vh) scale(1.35);
+        opacity: 0;
+      }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 900px;
+    }
+
+    .hero {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .card {
+      width: 100%;
+      background: var(--white);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(231, 84, 128, 0.15);
+      border-radius: 34px;
+      box-shadow: var(--shadow);
+      padding: 44px 30px;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      background: radial-gradient(circle, rgba(255,255,255,0.55), transparent 70%);
+      top: -80px;
+      right: -60px;
+      border-radius: 50%;
+    }
+
+    .flower {
+      font-size: 3.2rem;
+      margin-bottom: 12px;
+      animation: glow 3s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 4.8rem);
+      line-height: 1.08;
+      margin-bottom: 10px;
+      color: var(--pink-dark);
+    }
+
+    .for-name {
+      min-height: 40px;
+      font-size: clamp(1.15rem, 2.5vw, 1.7rem);
+      color: var(--pink);
+      font-weight: bold;
+      margin-bottom: 22px;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: var(--muted);
+      max-width: 700px;
+      margin: 0 auto 28px;
+    }
+
+    .main-message {
+      font-size: clamp(1.05rem, 2vw, 1.32rem);
+      line-height: 1.85;
+      max-width: 720px;
+      margin: 0 auto 22px;
+    }
+
+    .highlight {
+      color: var(--pink);
+      font-weight: bold;
+    }
+
+    .signature {
+      margin-top: 18px;
+      font-size: 1.05rem;
+      color: var(--pink-dark);
+      font-weight: bold;
+    }
+
+    .btns {
+      margin-top: 30px;
+      display: flex;
+      justify-content: center;
+      position: relative;
+      z-index: 4;
+    }
+
+    .heart-fill {
+      position: fixed;
+      top: 100vh;
+      left: 0;
+      pointer-events: none;
+      user-select: none;
+      z-index: 2;
+      color: rgba(231, 84, 128, 0.25);
+      animation: riseFill linear forwards;
+      text-shadow: 0 6px 18px rgba(231, 84, 128, 0.18);
+    }
+
+    @keyframes riseFill {
+      0% {
+        transform: translateY(0) scale(0.85);
+        opacity: 0;
+      }
+      12% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-125vh) scale(1.35);
+        opacity: 0;
+      }
+    }
+
+    button {
+      border: none;
+      cursor: pointer;
+      padding: 15px 26px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 1rem;
+      transition: 0.25s ease;
+      background: linear-gradient(135deg, var(--pink), #ff7aa2);
+      color: white;
+      box-shadow: var(--shadow);
+    }
+
+    button:hover {
+      transform: translateY(-3px) scale(1.02);
+    }
+
+    footer {
+      text-align: center;
+      padding-top: 18px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: all 0.9s ease;
+    }
+
+    .fade-up.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 14px;
+        align-items: center;
+      }
+
+      .card {
+        padding: 34px 20px;
+        border-radius: 26px;
+      }
+
+      .flower {
+        font-size: 2.6rem;
+      }
+
+      .for-name {
+        min-height: 34px;
+        margin-bottom: 18px;
+      }
+
+      button {
+        width: 100%;
+        max-width: 320px;
+      }
+
+      footer {
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .card {
+        padding: 28px 16px;
+      }
+
+      .main-message {
+        line-height: 1.7;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" id="hearts-bg" aria-hidden="true">
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+    <div class="heart">❤</div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <div class="card fade-up show">
+        <div class="flower">🌸</div>
+        <h1>Feliz Día de la Mujer</h1>
+        <div class="for-name" id="for-name"></div>
+        <p class="subtitle">
+          Hoy quiero dedicarte estas palabras porque eres una mujer maravillosa, valiosa y muy especial.
+        </p>
+        <p class="main-message">
+          En este día tan significativo, quiero recordarte lo <span class="highlight">increíble</span> que eres.
+          Tu forma de ser, tu fortaleza, tu ternura, tu inteligencia y esa luz tan bonita que llevas dentro
+          hacen que todo a tu alrededor tenga un brillo diferente.
+        </p>
+        <p class="main-message">
+          Gracias por inspirar, por sonreír incluso en los momentos difíciles, por tu esfuerzo de cada día
+          y por demostrar con tu esencia que una mujer especial deja huellas hermosas en el corazón de quienes la conocen.
+        </p>
+        <p class="signature">Con mucho cariño, para una mujer muy especial 💖</p>
+
+        <div class="btns">
+          <button onclick="soltarCorazones()">Haz clic aquí 💕</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function obtenerNombreDesdeURL() {
+      const params = new URLSearchParams(window.location.search);
+      const nombre = params.get('nombre') || params.get('para') || '';
+      const destino = document.getElementById('for-name');
+
+      if (nombre.trim()) {
+        destino.textContent = 'Para ' + decodeURIComponent(nombre).trim();
+      } else {
+        destino.textContent = '';
+      }
+    }
+
+    function crearCorazonExtra() {
+      const heart = document.createElement('div');
+      heart.className = 'heart-fill';
+      heart.textContent = '❤';
+
+      const left = Math.random() * 100;
+      const size = 18 + Math.random() * 24;
+      const duration = 5 + Math.random() * 5;
+      const opacity = 0.2 + Math.random() * 0.28;
+
+      heart.style.left = left + 'vw';
+      heart.style.fontSize = size + 'px';
+      heart.style.animationDuration = duration + 's';
+      heart.style.color = `rgba(231, 84, 128, ${opacity})`;
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, duration * 1000 + 400);
+    }
+
+    function soltarCorazones() {
+      for (let i = 0; i < 90; i++) {
+        setTimeout(crearCorazonExtra, i * 85);
+      }
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+    obtenerNombreDesdeURL();
+  </script>
+</body>
+</html>
